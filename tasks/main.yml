@@ -62,9 +62,11 @@
         [ { 'name': postgres_docker_network } ]
         if postgres_docker_network | length > 0 else omit
       }}
-    ports: "{{ postgres_port | string + ':5432' if postgres_port_exposed else omit }}"
+    # An empty list, not omit: omit skips the comparison, so turning
+    # postgres_port_exposed off would leave an already-published port in place.
+    ports: "{{ [postgres_port | string + ':5432'] if postgres_port_exposed else [] }}"
     restart_policy: always
-    state: present
+    state: started
     volumes: "{{ d_volumes.split('|') }}"
     user: "0:{{ postgres_gid }}"
   notify: Restart postgres
