@@ -25,6 +25,26 @@ Then download it with `ansible-galaxy`:
 ansible-galaxy install -r requirements.yml
 ```
 
+## Role Variables
+
+| Variable | Default | Description |
+|---|---|---|
+| `postgres_data_dir` | `/opt/postgres` | Host directory; the database lives in its `data` subdirectory |
+| `postgres_database_name` | `test_<hostname>` | Database created on first start |
+| `postgres_database_user` | `postgres_<hostname>` | Superuser created on first start |
+| `postgres_database_password` | `abcdefgh12345678!` | That user's password; set your own |
+| `postgres_docker_network` | `""` | Docker network to create and attach the container to; empty uses the default bridge |
+| `postgres_image` | `postgres` | Container image |
+| `postgres_name` | `postgres` | Container name |
+| `postgres_port` | `5432` | Host port published when `postgres_port_exposed` is true |
+| `postgres_port_exposed` | `false` | Publish the port on the host; containers on the same network reach Postgres without it |
+| `postgres_uid` / `postgres_gid` | `999` | Owner of the data directories, matching the image's `postgres` user |
+| `postgres_version` | `18` | Image tag; its major version picks the data path in the container |
+| `postgres_volumes` | `[]` | Extra `host:container` volumes |
+
+The database name, user and password apply only when the data directory is
+empty: the image creates them on first start and ignores them afterward.
+
 ## Dependencies
 
-- None
+- `dcjulian29.docker`
