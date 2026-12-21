@@ -1,17 +1,4 @@
 ---
-- name: Ensure Postgres group exist
-  ansible.builtin.group:
-    gid: "{{ postgres_gid }}"
-    name: "{{ postgres_group }}"
-    state: present
-
-- name: Ensure Postgres user exist
-  ansible.builtin.user:
-    create_home: false
-    group: "{{ postgres_group }}"
-    name: "{{ postgres_user }}"
-    uid: "{{ postgres_uid }}"
-
 - name: Ensure Postgres directories exist
   ansible.builtin.file:
     path: "{{ (item | string).split(':')[0] }}"
