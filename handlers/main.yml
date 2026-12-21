@@ -1,6 +1,6 @@
 ---
 - name: Remove postgres
-  ansible.builtin.command: "docker stop {{ postgres_name }} && docker rm {{ postgres_name }}"
+  ansible.builtin.command: "docker rm --force {{ postgres_name }}"
   register: results
   failed_when: >-
     results is failed and
