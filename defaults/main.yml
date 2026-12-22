@@ -9,6 +9,7 @@ postgres_image: postgres
 postgres_name: postgres
 postgres_port: 5432
 postgres_port_exposed: false
+postgres_timezone: Etc/UTC
 postgres_version: 18
 postgres_volumes: []
   # - "{{ postgres_data_dir }}/backup:/backup"

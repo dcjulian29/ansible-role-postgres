@@ -50,7 +50,7 @@
     container_default_behavior: no_defaults
     detach: true
     env:
-      TZ: "{{ ansible_facts['date_time'].tz }}"
+      TZ: "{{ postgres_timezone }}"
       POSTGRES_DB: "{{ postgres_database_name }}"
       POSTGRES_USER: "{{ postgres_database_user }}"
       POSTGRES_PASSWORD: "{{ postgres_database_password }}"

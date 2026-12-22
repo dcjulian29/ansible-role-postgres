@@ -38,6 +38,7 @@ ansible-galaxy install -r requirements.yml
 | `postgres_name` | `postgres` | Container name |
 | `postgres_port` | `5432` | Host port published when `postgres_port_exposed` is true |
 | `postgres_port_exposed` | `false` | Publish the port on the host; containers on the same network reach Postgres without it |
+| `postgres_timezone` | `Etc/UTC` | Container time zone, as a zone name; a new database also takes it as its default |
 | `postgres_uid` / `postgres_gid` | `999` | Owner of the data directories, matching the image's `postgres` user |
 | `postgres_version` | `18` | Image tag; its major version picks the data path in the container |
 | `postgres_volumes` | `[]` | Extra `host:container` volumes |
